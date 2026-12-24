@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صحتي SEHATI — رعايتك الصحية في الجزائر</title>
+    <!-- خطوط Cairo و Tajawal العربية الحديثة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        sehati: {
+                            teal: '#0F4C5C',
+                            tealDark: '#0A3642',
+                            aqua: '#2C7A7B',
+                            aquaLight: '#CCFBF1',
+                            bg: '#F4FAF9',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background-color: #F4FAF9;
+            color: #0F172A;
+            overflow-x: hidden;
+        }
+        /* تأثير ظهور ناعم للتبويبات */
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* نبض خفيف لأيقونة القلب/الحالة */
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.06); opacity: 0.85; }
+        }
+        .soft-pulse {
+            animation: softPulse 2.8s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-sehati-bg text-slate-900 antialiased selection:bg-sehati-aqua/20 selection:text-sehati-teal">
+
+    <!-- 1) شريط التنقل العلوي الثابت (Sticky Navbar) -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- الشعار -->
+                <a href="#home" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-sehati-teal to-sehati-aqua flex items-center justify-center shadow-md shadow-sehati-aqua/20 group-hover:scale-105 transition">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 12h2l1.2-2.5 1.8 5 1.2-2.5h2.3"/>
+                        </svg>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block text-lg sm:text-xl font-black text-sehati-teal tracking-tight">صحتي</span>
+                        <span class="block text-[10px] font-bold tracking-[0.18em] text-sehati-aqua uppercase -mt-0.5">SEHATI</span>
+                    </div>
+                </a>
+
+                <!-- روابط سطح المكتب -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-bold text-slate-600">
+                    <a href="#solutions" class="hover:text-sehati-teal transition">الخدمات</a>
+                    <a href="#solutions" onclick="switchAudienceTab('patients')" class="hover:text-sehati-teal transition">الفئات</a>
+                    <a href="#why-sehati" class="hover:text-sehati-teal transition">الخصوصية</a>
+                    <a href="#survey" class="hover:text-sehati-teal transition">الاستبيانات</a>
+                </nav>
+
+                <!-- زر CTA الرئيسي + زر قائمة الهاتف -->
+                <div class="flex items-center gap-2.5">
+                    <a href="#survey" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-sehati-teal text-white text-sm font-bold shadow-md shadow-sehati-teal/20 hover:bg-sehati-tealDark active:scale-95 transition">
+                        سجّل اهتمامك
+                    </a>
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="فتح القائمة" class="md:hidden p-2.5 rounded-xl bg-slate-100 text-sehati-teal hover:bg-slate-200 transition">
+                        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- قائمة الهاتف المنسدلة -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-5 shadow-lg">
+            <nav class="flex flex-col space-y-2 text-sm font-bold text-slate-700">
+                <a href="#solutions" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-slate-50 hover:text-sehati-teal">الخدمات</a>
+                <a href="#solutions" onclick="switchAudienceTab('patients'); toggleMobileMenu();" class="px-3 py-2.5 rounded-xl hover:bg-slate-50 hover:text-sehati-teal">الفئات</a>
+                <a href="#why-sehati" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-slate-50 hover:text-sehati-teal">الخصوصية</a>
+                <a href="#survey" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-slate-50 hover:text-sehati-teal">الاستبيانات</a>
+                <a href="#survey" onclick="toggleMobileMenu()" class="mt-2 text-center px-4 py-3 rounded-xl bg-sehati-teal text-white font-bold shadow">سجّل اهتمامك الآن</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 2) قسم الواجهة الرئيسية (Hero Section) -->
+    <section id="home" class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28">
+        <!-- خلفية زخرفية هادئة -->
+        <div class="absolute top-0 right-0 -z-10 w-96 h-96 bg-sehati-aqua/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
+        <div class="absolute bottom-0 left-0 -z-10 w-96 h-96 bg-sehati-teal/10 rounded-full blur-3xl translate-y-1/3 -translate-x-1/3"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                <!-- النص والأزرار -->
+                <div class="lg:col-span-7 text-center lg:text-right space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-50 border border-teal-200/80 text-sehati-teal text-xs sm:text-sm font-bold shadow-sm">
+                        <span class="w-2.5 h-2.5 rounded-full bg-sehati-aqua soft-pulse"></span>
+                        مشروع رقمي قيد الدراسة الميدانية
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-sehati-teal leading-tight sm:leading-[1.28]">
+                        رعايتك الصحية في الجزائر...
+                        <span class="text-transparent bg-clip-text bg-gradient-to-l from-sehati-teal to-sehati-aqua">
+                            أسهل، أسرع، وفي مكان واحد
+                        </span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        منصة <strong class="text-sehati-teal">«صحتي SEHATI»</strong> مقترح رقمي يهدف إلى تنظيم حجز المواعيد الطبية، إدارة الملفات الصحية الإلكترونية، وتحسين التواصل المباشر والآمن بين المرضى والأطباء في القطاع الخاص.
+                    </p>
+
+                    <!-- أزرار الدعوة للإجراء الدائمة -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3.5 pt-2">
+                        <a href="https://forms.gle/3vhw8wZcqgJTJEbd8" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-sehati-teal text-white font-extrabold text-sm sm:text-base shadow-lg shadow-sehati-teal/25 hover:bg-sehati-tealDark active:scale-95 transition">
+                            <span>استبيان المرضى</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l-5 5 5 5"/>
+                            </svg>
+                        </a>
+                        <a href="https://forms.gle/Eq2ztQk6C5vUNdX36" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-white text-sehati-teal border-2 border-sehati-teal/20 font-extrabold text-sm sm:text-base shadow-sm hover:border-sehati-aqua hover:bg-teal-50/50 active:scale-95 transition">
+                            <span>استبيان الأطباء</span>
+                            <svg class="w-5 h-5 text-sehati-aqua" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <!-- مؤشرات ثقة سريعة -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-6 pt-4 text-xs sm:text-sm font-bold text-slate-500">
+                        <div class="flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-teal-100 text-sehati-teal flex items-center justify-center text-xs">✓</span>
+                            مواعيد وتذكرة رقمية
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-teal-100 text-sehati-teal flex items-center justify-center text-xs">✓</span>
+                            ملف صحي إلكتروني
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-teal-100 text-sehati-teal flex items-center justify-center text-xs">✓</span>
+                            حماية وخصوصية تامة
+                        </div>
+                    </div>
+                </div>
+
+                <!-- مجسم هاتف/لوحة تحكم أنيق بـ CSS -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-[320px] sm:max-w-[340px]">
+                        <!-- بطاقة عائمة علوية -->
+                        <div class="hidden sm:flex items-center gap-2.5 absolute -right-10 top-14 z-20 bg-white rounded-2xl px-4 py-3 shadow-xl border border-slate-100">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg">🎫</div>
+                            <div class="text-right">
+                                <div class="text-[11px] text-slate-500 font-semibold">تذكرة الانتظار الرقمية</div>
+                                <div class="text-xs font-extrabold text-sehati-teal">دورك رقم #08 • بعد 15 د</div>
+                            </div>
+                        </div>
+
+                        <!-- إطار الهاتف -->
+                        <div class="bg-slate-900 rounded-[2.6rem] p-3 shadow-2xl shadow-sehati-teal/25 border-4 border-slate-800">
+                            <div class="bg-sehati-bg rounded-[2rem] overflow-hidden">
+                                <!-- شريط علوي للهاتف -->
+                                <div class="bg-sehati-teal text-white px-5 pt-4 pb-6">
+                                    <div class="w-20 h-4 bg-slate-900/40 rounded-full mx-auto mb-3"></div>
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="text-[11px] text-teal-100">مرحباً بك 👋</div>
+                                            <div class="text-sm font-extrabold">ملفك الصحي الآمن</div>
+                                        </div>
+                                        <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-sm font-bold">
+                                            QR
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- محتوى الشاشة -->
+                                <div class="p-4 -mt-3 space-y-3">
+                                    <!-- بطاقة موعد قادم -->
+                                    <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-teal-50 text-sehati-teal">الموعد القادم</span>
+                                            <span class="text-[11px] font-bold text-sehati-aqua">مؤكد ✓</span>
+                                        </div>
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sehati-teal to-sehati-aqua text-white flex items-center justify-center font-bold text-sm">
+                                                د
+                                            </div>
+                                            <div>
+                                                <div class="text-xs font-extrabold text-slate-800">عيادة الطب العام</div>
+                                                <div class="text-[10px] text-slate-500">الأحد • الساعة 10:30 صباحاً</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- شبكة اختصارات -->
+                                    <div class="grid grid-cols-2 gap-2.5">
+                                        <div class="bg-white rounded-2xl p-3 border border-slate-100 shadow-sm text-center">
+                                            <div class="w-8 h-8 rounded-xl bg-teal-50 text-sehati-teal mx-auto mb-1.5 flex items-center justify-center">📁</div>
+                                            <div class="text-[11px] font-bold text-slate-800">الملف الصحي الرقمي</div>
+                                        </div>
+                                        <div class="bg-white rounded-2xl p-3 border border-slate-100 shadow-sm text-center">
+                                            <div class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-700 mx-auto mb-1.5 flex items-center justify-center">🤝</div>
+                                            <div class="text-[11px] font-bold text-slate-800">تضامن صحتي</div>
+                                        </div>
+                                    </div>
+
+                                    <!-- بطاقة طوارئ رقمية -->
+                                    <div class="bg-gradient-to-l from-rose-500 to-rose-600 text-white rounded-2xl p-3.5 shadow-sm flex items-center justify-between">
+                                        <div>
+                                            <div class="text-[10px] text-rose-100 font-semibold">بطاقة الطوارئ الرقمية</div>
+                                            <div class="text-xs font-extrabold">فصيلة الدم: O+ • جاهزة للمسح</div>
+                                        </div>
+                                        <div class="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center text-sm">🆘</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- بطاقة عائمة سفلية -->
+                        <div class="hidden sm:flex items-center gap-2.5 absolute -left-10 bottom-10 z-20 bg-white rounded-2xl px-4 py-3 shadow-xl border border-slate-100">
+                            <div class="w-9 h-9 rounded-xl bg-teal-100 text-sehati-teal flex items-center justify-center text-lg">🔒</div>
+                            <div class="text-right">
+                                <div class="text-[11px] text-slate-500 font-semibold">مشاركة مؤقتة</div>
+                                <div class="text-xs font-extrabold text-sehati-teal">بإذن المريض فقط</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3) قسم الحلول التفاعلي بالتبويبات (للمرضى vs للأطباء) -->
+    <section id="solutions" class="py-16 sm:py-24 bg-white border-y border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+                <span class="inline-block text-xs font-extrabold text-sehati-aqua bg-teal-50 px-3.5 py-1.5 rounded-full mb-3">خدمات المنصة المقترحة</span>
+                <h2 class="text-2xl sm:text-4xl font-black text-sehati-teal mb-3">حلول رقمية متكاملة للجميع</h2>
+                <p class="text-sm sm:text-base text-slate-600">اختاري الفئة لاستعراض أبرز الخدمات التي تسعى منصة «صحتي SEHATI» لتوفيرها.</p>
+            </div>
+
+            <!-- أزرار التبويب -->
+            <div class="flex justify-center mb-10">
+                <div class="inline-flex p-1.5 bg-slate-100 rounded-2xl border border-slate-200/80 shadow-inner w-full sm:w-auto">
+                    <button id="tab-btn-patients" onclick="switchAudienceTab('patients')"
+                        class="flex-1 sm:flex-none px-5 sm:px-8 py-3 rounded-xl text-sm font-extrabold transition bg-sehati-teal text-white shadow-md">
+                        للمرضى والمواطنين
+                    </button>
+                    <button id="tab-btn-doctors" onclick="switchAudienceTab('doctors')"
+                        class="flex-1 sm:flex-none px-5 sm:px-8 py-3 rounded-xl text-sm font-extrabold transition text-slate-600 hover:text-sehati-teal">
+                        للأطباء الخواص
+                    </button>
+                </div>
+            </div>
+
+            <!-- محتوى تبويب المرضى -->
+            <div id="tab-panel-patients" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 fade-in">
+                <div class="bg-sehati-bg rounded-3xl p-6 border border-slate-200/80 hover:border-sehati-aqua hover:shadow-lg transition">
+                    <div class="w-12 h-12 rounded-2xl bg-teal-100 text-sehati-teal flex items-center justify-center text-2xl mb-4">📅</div>
+                    <h3 class="text-lg font-extrabold text-sehati-teal mb-2">البحث عن الأطباء وحجز المواعيد</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">ابحث حسب التخصص والولاية، اطّلع على معلومات العيادة والأوقات المتاحة، واحجز موعدك مباشرة عبر التطبيق.</p>
+                </div>
+
+                <div class="bg-sehati-bg rounded-3xl p-6 border border-slate-200/80 hover:border-sehati-aqua hover:shadow-lg transition">
+                    <div class="w-12 h-12 rounded-2xl bg-teal-100 text-sehati-teal flex items-center justify-center text-2xl mb-4">🎫</div>
+                    <h3 class="text-lg font-extrabold text-sehati-teal mb-2">تذكرة الانتظار والتذكيرات الآلية</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">احصل على تذكرة انتظار رقمية لتنظيم وقتك داخل العيادة مع تلقي تذكيرات آلية قبل موعدك الطبي.</p>
+                </div>
+
+                <div class="bg-sehati-bg rounded-3xl p-6 border border-slate-200/80 hover:border-sehati-aqua hover:shadow-lg transition">
+                    <div class="w-12 h-12 rounded-2xl bg-teal-100 text-sehati-teal flex items-center justify-center text-2xl mb-4">📁</div>
+                    <h3 class="text-lg font-extrabold text-sehati-teal mb-2">الملف الصحي الإلكتروني والعائلة</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">اجمع التحاليل، الوصفات، صور الأشعة والتاريخ الطبي لك ولأفراد عائلتك في مكان واحد ومن حساب واحد.</p>
+                </div>
+
+                <div class="bg-sehati-bg rounded-3xl p-6 border border-slate-200/80 hover:border-sehati-aqua hover:shadow-lg transition">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mb-4">🆘</div>
+                    <h3 class="text-lg font-extrabold text-sehati-teal mb-2">بطاقة الطوارئ الرقمية (QR Code)</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">بطاقة طوارئ تتضمن فصيلة الدم والحساسية والأمراض المزمنة وجهة الاتصال، مع وصول سريع عبر رمز QR.</p>
+                </div>
+
+                <div class="bg-sehati-bg rounded-3xl p-6 border border-slate-200/80 hover:border-sehati-aqua hover:shadow-lg transition md:col-span-2 lg:col-span-2">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl mb-4">🤝</div>
+                    <h3 class="text-lg font-extrabold text-sehati-teal mb-2">تضامن صحتي والمجتمع الصحي</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">مساحة تكافل اجتماعي للمساهمة في التبرع بالدم، استعارة المعدات الطبية، أو تقديم المساعدة، إلى جانب مجتمع رقمي لتبادل المعلومات والتجارب الصحية المفيدة.</p>
+                </div>
+            </div>
+
+            <!-- محتوى تبويب الأطباء -->
+            <div id="tab-panel-doctors" class="hidden grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 fade-in">
+                <div class="bg-sehati-bg rounded-3xl p-6 border border-slate-200/80 hover:border-sehati-aqua hover:shadow-lg transition">
+                    <div class="w-12 h-12 rounded-2xl bg-teal-100 text-sehati-teal flex items-center justify-center text-2xl mb-4">🗓️</div>
+                    <h3 class="text-lg font-extrabold text-sehati-teal mb-2">إدارة المواعيد والحد من الحجز المزدوج</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">نظام إلكتروني واضح لتنظيم الأوقات المتاحة، قائمة انتظار رقمية، وتقليل تداخل المواعيد وكثرة الاتصالات.</p>
+                </div>
+
+                <div class="bg-sehati-bg rounded-3xl p-6 border border-slate-200/80 hover:border-sehati-aqua hover:shadow-lg transition">
+                    <div class="w-12 h-12 rounded-2xl bg-teal-100 text-sehati-teal flex items-center justify-center text-2xl mb-4">🗂️</div>
+                    <h3 class="text-lg font-extrabold text-sehati-teal mb-2">الملفات الطبية والمتابعة</h3>
+    <!-- 4) قسم "لماذا صحتي؟" (الثقة والخصوصية والملاحظة القانونية) -->
+    <section id="why-sehati" class="py-16 sm:py-24 bg-sehati-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-block text-xs font-extrabold text-sehati-teal bg-white border border-slate-200 px-3.5 py-1.5 rounded-full mb-3">الثقة والخصوصية والملاحظة القانونية</span>
+                <h2 class="text-2xl sm:text-4xl font-black text-sehati-teal mb-3">لماذا «صحتي SEHATI»؟</h2>
+                <p class="text-sm sm:text-base text-slate-600">إطار بحثي وأكاديمي يضع سرية البيانات، الموافقة الصريحة، وحماية الخصوصية في مقدمة الأولويات.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-3xl p-7 shadow-sm border border-slate-200/80 text-center">
+                    <div class="w-14 h-14 rounded-2xl bg-teal-50 text-sehati-teal mx-auto mb-5 flex items-center justify-center text-3xl">🔒</div>
+                    <h3 class="text-lg font-extrabold text-sehati-teal mb-2">الخصوصية وسرية البيانات</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">تُستخدم جميع الإجابات لأغراض البحث العلمي والدراسة الأكاديمية فقط وتُعامل بسرية تامة.</p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-7 shadow-sm border border-slate-200/80 text-center">
+                    <div class="w-14 h-14 rounded-2xl bg-teal-50 text-sehati-teal mx-auto mb-5 flex items-center justify-center text-3xl">⏱️</div>
+                    <h3 class="text-lg font-extrabold text-sehati-teal mb-2">مشاركة الملف بإذنك ولمدة محددة</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">أنت صاحب القرار: لا يطّلع أي طبيب على ملفك الصحي إلا بموافقتك الصريحة وللفترة التي تحددها.</p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-7 shadow-sm border border-slate-200/80 text-center">
+                    <div class="w-14 h-14 rounded-2xl bg-teal-50 text-sehati-teal mx-auto mb-5 flex items-center justify-center text-3xl">⚖️</div>
+                    <h3 class="text-lg font-extrabold text-sehati-teal mb-2">إطار أكاديمي وتنظيمي</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">الخدمات المعروضة مقترحة ضمن مشروع قيد التقييم الميداني ولا تُعد التزاماً علاجياً أو خدمة طبية مباشرة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5) قسم المشاركة في الاستبيان والتسجيل المبكر -->
+    <section id="survey" class="py-16 sm:py-24 bg-white border-t border-slate-200/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-block text-xs font-extrabold text-sehati-aqua bg-teal-50 px-3.5 py-1.5 rounded-full mb-3">الدراسة الميدانية</span>
+                <h2 class="text-2xl sm:text-4xl font-black text-sehati-teal mb-3">رأيك يصنع الفارق في مشروع «صحتي»</h2>
+                <p class="text-sm sm:text-base text-slate-600">روابط دائمة ومباشرة لـ Google Forms؛ شارك في الاستبيان المناسب أو انسخ الرابط لمشاركته بسهولة.</p>
+            </div>
+
+            <!-- بطاقتا الاستبيان الدائمتان -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+                <div class="rounded-3xl p-7 bg-gradient-to-br from-sehati-teal to-[#126275] text-white shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center text-2xl">👥</div>
+                            <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-white/15 text-teal-100">رابط دائم • QR Ready</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold mb-2">استبيان المرضى والمواطنين</h3>
+                        <p class="text-sm text-teal-100 leading-relaxed mb-4">
+                            ساعدنا في فهم احتياجاتك حول حجز المواعيد، الملف الصحي الإلكتروني، بطاقة الطوارئ، وتضامن صحتي.
+                        </p>
+                        <div class="text-xs bg-black/20 rounded-xl px-3.5 py-2.5 mb-6 font-mono text-teal-50 break-all" dir="ltr">
+                            https://forms.gle/3vhw8wZcqgJTJEbd8
+                        </div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <a href="https://forms.gle/3vhw8wZcqgJTJEbd8" target="_blank" rel="noopener noreferrer"
+                            class="flex-1 text-center py-3.5 px-5 rounded-2xl bg-white text-sehati-teal font-extrabold text-sm hover:bg-teal-50 active:scale-95 transition">
+                            افتح الاستبيان ←
+                        </a>
+                        <button type="button" onclick="copySurveyLink('https://forms.gle/3vhw8wZcqgJTJEbd8', 'copy-patients-label')"
+                            class="py-3.5 px-5 rounded-2xl bg-white/15 text-white border border-white/25 font-bold text-sm hover:bg-white/25 active:scale-95 transition">
+                            <span id="copy-patients-label">نسخ الرابط</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="rounded-3xl p-7 bg-sehati-bg border-2 border-sehati-teal/15 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-teal-100 text-sehati-teal flex items-center justify-center text-2xl">👨‍⚕️</div>
+                            <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-teal-50 text-sehati-teal border border-teal-200/70">رابط دائم • QR Ready</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-sehati-teal mb-2">استبيان الأطباء الخواص</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            شاركنا تجربتك في إدارة المواعيد والملفات الطبية، وتقييمك للأدوات الرقمية المساندة داخل العيادة.
+                        </p>
+                        <div class="text-xs bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 mb-6 font-mono text-slate-600 break-all" dir="ltr">
+                            https://forms.gle/Eq2ztQk6C5vUNdX36
+                        </div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <a href="https://forms.gle/Eq2ztQk6C5vUNdX36" target="_blank" rel="noopener noreferrer"
+                            class="flex-1 text-center py-3.5 px-5 rounded-2xl bg-sehati-teal text-white font-extrabold text-sm hover:bg-sehati-tealDark active:scale-95 transition">
+                            افتح الاستبيان ←
+                        </a>
+                        <button type="button" onclick="copySurveyLink('https://forms.gle/Eq2ztQk6C5vUNdX36', 'copy-doctors-label')"
+                            class="py-3.5 px-5 rounded-2xl bg-white text-sehati-teal border border-slate-300 font-bold text-sm hover:bg-slate-50 active:scale-95 transition">
+                            <span id="copy-doctors-label">نسخ الرابط</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- نموذج تسجيل الاهتمام المبكر -->
+            <div class="bg-sehati-bg rounded-3xl p-6 sm:p-9 border border-slate-200 max-w-3xl mx-auto shadow-sm">
+                <div class="text-center mb-6">
+                    <h3 class="text-xl font-extrabold text-sehati-teal mb-1">سجّل اهتمامك بالنسخة التجريبية</h3>
+                    <p class="text-xs sm:text-sm text-slate-500">يتم حفظ بياناتك محلياً في المتصفح كتجربة تفاعلية لهذه الصفحة.</p>
+                </div>
+
+                <form id="interest-form" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">الاسم الكامل</label>
+                            <input type="text" id="user-name" required placeholder="مثال: أمينة بن علي"
+                                class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-sehati-aqua focus:border-sehati-aqua">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">البريد الإلكتروني أو الهاتف</label>
+                            <input type="text" id="user-contact" required placeholder="name@example.com"
+                                class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-sehati-aqua focus:border-sehati-aqua">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">الصفة</label>
+                            <select id="user-role"
+                                class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-sehati-aqua focus:border-sehati-aqua">
+                                <option value="مريض / مواطن">مريض / مواطن</option>
+                                <option value="طبيب خاص">طبيب خاص</option>
+                                <option value="مهتم / شريك محتمل">مهتم / شريك محتمل</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">الولاية</label>
+                            <input type="text" id="user-wilaya" placeholder="مثال: عين الدفلى، الجزائر..."
+                                class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-sehati-aqua focus:border-sehati-aqua">
+                        </div>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full py-3.5 rounded-xl bg-sehati-aqua text-white font-extrabold text-sm sm:text-base shadow-md shadow-sehati-aqua/25 hover:bg-teal-600 active:scale-[0.99] transition">
+                        تأكيد تسجيل الاهتمام
+                    </button>
+                </form>
+
+                <div id="saved-count-note" class="mt-4 text-center text-xs font-semibold text-slate-500 hidden"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6) التذييل (Footer) -->
+    <footer class="bg-sehati-teal text-white py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between gap-6 text-center lg:text-right">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center font-black">ص</div>
+                <div>
+                    <div class="font-extrabold text-sm">منصة صحتي SEHATI</div>
+                    <div class="text-xs text-teal-100">مشروع بحثي ودراسة ميدانية في الجزائر</div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-bold text-teal-100">
+                <a href="https://forms.gle/3vhw8wZcqgJTJEbd8" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-white transition">
+                    استبيان المرضى (Google Forms)
+                </a>
+                <span class="opacity-50">•</span>
+                <a href="https://forms.gle/Eq2ztQk6C5vUNdX36" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-white transition">
+                    استبيان الأطباء (Google Forms)
+                </a>
+            </div>
+
+            <p class="text-xs text-teal-100">
+                تُستخدم بيانات الاستبيانات لأغراض البحث العلمي فقط وتُعامل بسرية. © 2026
+            </p>
+        </div>
+    </footer>
+
+    <!-- نافذة منبثقة (Modal) لروابط الاستبيان -->
+    <div id="survey-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-100 fade-in">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="modal-title" class="text-lg font-extrabold text-sehati-teal"></h3>
+                <button onclick="closeModal()" class="p-2 rounded-xl bg-slate-100 text-slate-500 hover:bg-slate-200 transition" aria-label="إغلاق">
+                    ✕
+                </button>
+            </div>
+            <p id="modal-desc" class="text-sm text-slate-600 leading-relaxed mb-5"></p>
+            <div class="bg-teal-50 border border-teal-200/80 rounded-2xl p-4 text-xs text-sehati-teal leading-relaxed mb-5">
+                💡 <strong>ملاحظة:</strong> يمكنكِ استبدال هذا الرابط المؤقت برابط <strong>Google Forms</strong> الفعلي الذي يظهر بعد تشغيل السكربت.
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <a id="modal-action-link" href="#survey" onclick="closeModal()"
+                    class="flex-1 text-center py-3 rounded-xl bg-sehati-teal text-white font-bold text-sm hover:bg-sehati-tealDark transition">
+                    تسجيل الاهتمام الآن
+                </a>
+                <button onclick="closeModal()"
+                    class="py-3 px-5 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm hover:bg-slate-200 transition">
+                    إغلاق
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- إشعار منبثق أنيق (Toast) -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-sehati-teal text-white px-5 py-3.5 rounded-2xl shadow-xl border border-white/15 text-sm font-bold flex items-center gap-2.5">
+        <span class="text-sehati-aqua text-lg">✓</span>
+        <span id="toast-text">شكراً لك! تم تسجيل اهتمامك بنجاح.</span>
+    </div>
+
+    <script>
+        // تبديل قائمة الهاتف
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const openIcon = document.getElementById('menu-icon-open');
+            const closeIcon = document.getElementById('menu-icon-close');
+            const isHidden = menu.classList.contains('hidden');
+            menu.classList.toggle('hidden', !isHidden);
+            openIcon.classList.toggle('hidden', isHidden);
+            closeIcon.classList.toggle('hidden', !isHidden);
+        }
+
+        // التبديل بين تبويب المرضى والأطباء
+        function switchAudienceTab(tab) {
+            const patientsPanel = document.getElementById('tab-panel-patients');
+            const doctorsPanel = document.getElementById('tab-panel-doctors');
+            const patientsBtn = document.getElementById('tab-btn-patients');
+            const doctorsBtn = document.getElementById('tab-btn-doctors');
+
+            if (tab === 'patients') {
+                patientsPanel.classList.remove('hidden');
+                patientsPanel.classList.add('grid');
+                doctorsPanel.classList.add('hidden');
+                doctorsPanel.classList.remove('grid');
+
+                patientsBtn.className = 'flex-1 sm:flex-none px-5 sm:px-8 py-3 rounded-xl text-sm font-extrabold transition bg-sehati-teal text-white shadow-md';
+                doctorsBtn.className = 'flex-1 sm:flex-none px-5 sm:px-8 py-3 rounded-xl text-sm font-extrabold transition text-slate-600 hover:text-sehati-teal';
+            } else {
+                doctorsPanel.classList.remove('hidden');
+                doctorsPanel.classList.add('grid');
+                patientsPanel.classList.add('hidden');
+                patientsPanel.classList.remove('grid');
+
+                doctorsBtn.className = 'flex-1 sm:flex-none px-5 sm:px-8 py-3 rounded-xl text-sm font-extrabold transition bg-sehati-teal text-white shadow-md';
+                patientsBtn.className = 'flex-1 sm:flex-none px-5 sm:px-8 py-3 rounded-xl text-sm font-extrabold transition text-slate-600 hover:text-sehati-teal';
+            }
+        }
+
+        // فتح وإغلاق نافذة الاستبيان المنبثقة
+        function openModal(type) {
+            const modal = document.getElementById('survey-modal');
+            const title = document.getElementById('modal-title');
+            const desc = document.getElementById('modal-desc');
+
+            if (type === 'patients') {
+                title.textContent = 'استبيان المرضى والمواطنين';
+                desc.textContent = 'يهدف هذا الاستبيان إلى قياس مدى اهتمام المواطنين بخدمات حجز المواعيد، الملف الصحي الإلكتروني، بطاقة الطوارئ الرقمية، وتضامن صحتي.';
+            } else {
+                title.textContent = 'استبيان الأطباء الخواص';
+                desc.textContent = 'يهدف هذا الاستبيان إلى التعرّف على مدى تقبّل الأطباء الممارسين في القطاع الخاص للحلول الرقمية المقترحة لتنظيم العمل داخل العيادات.';
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('survey-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // عرض الإشعار (Toast)
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').textContent = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+
+        // نسخ رابط الاستبيان مع تغذية بصرية فورية
+        function copySurveyLink(url, labelId) {
+            const labelEl = document.getElementById(labelId);
+            const originalText = labelEl ? labelEl.textContent : 'نسخ الرابط';
+
+            const onSuccess = () => {
+                if (labelEl) {
+                    labelEl.textContent = 'تم النسخ ✓';
+                    setTimeout(() => {
+                        labelEl.textContent = originalText;
+                    }, 2200);
+                }
+                showToast('تم نسخ رابط الاستبيان بنجاح.');
+            };
+
+            try {
+                const tempInput = document.createElement('input');
+                tempInput.value = url;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                onSuccess();
+            } catch (err) {
+                console.error(err);
+                showToast('تعذّر النسخ تلقائياً، يمكنكِ نسخ الرابط مباشرة.');
+            }
+        }
+
+        // تحديث عداد التسجيلات المحلية
+        function updateSavedNote() {
+            try {
+                const list = JSON.parse(localStorage.getItem('sehati_interests') || '[]');
+                const note = document.getElementById('saved-count-note');
+                if (list.length > 0) {
+                    note.textContent = `تم حفظ ${list.length} تسجيل/تسجيلات اهتمام في هذا المتصفح.`;
+                    note.classList.remove('hidden');
+                }
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        // حفظ نموذج الاهتمام محلياً
+        document.getElementById('interest-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const entry = {
+                name: document.getElementById('user-name').value.trim(),
+                contact: document.getElementById('user-contact').value.trim(),
+                role: document.getElementById('user-role').value,
+                wilaya: document.getElementById('user-wilaya').value.trim(),
+                date: new Date().toISOString()
+            };
+
+            try {
+                const existing = JSON.parse(localStorage.getItem('sehati_interests') || '[]');
+                existing.push(entry);
+                localStorage.setItem('sehati_interests', JSON.stringify(existing));
+            } catch (err) {
+                console.error(err);
+            }
+
+            this.reset();
+            updateSavedNote();
+            showToast(`شكراً لك يا ${entry.name}! تم تسجيل اهتمامك بنجاح.`);
+        });
+
+        window.onload = function () {
+            updateSavedNote();
+        };
+    </script>
+</body>
+</html>
